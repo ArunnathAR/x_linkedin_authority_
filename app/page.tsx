@@ -78,7 +78,7 @@ export default function Home() {
             Turn your best posts into an <em className="text-accent not-italic">AI voice skill</em> that actually sounds like you.
           </h1>
           <p className="text-base sm:text-lg text-muted max-w-2xl mb-2 leading-relaxed">
-            Most people prompt AI with "write me a post about X" and get generic sludge. This blueprint shows you how to reverse-engineer your own highest-performing content into a reusable set of rules — so every draft starts sounding like <em className="not-italic">you</em>, not a template.
+            Most people prompt AI with &quot;write me a post about X&quot; and get generic sludge. This blueprint shows you how to reverse-engineer your own highest-performing content into a reusable set of rules — so every draft starts sounding like <em className="not-italic">you</em>, not a template.
           </p>
           {isX && (
             <p className="text-base sm:text-lg text-muted max-w-2xl mb-8 leading-relaxed">
@@ -112,7 +112,7 @@ export default function Home() {
                 <h3 className="text-sm font-black mb-2.5"><span className="text-accent">→</span> Sort by these signals</h3>
                 <ul className="space-y-1.5 text-sm text-muted ml-4.5 list-disc">
                   <li><b className="text-text">Impressions</b> — reach, but the weakest signal alone</li>
-                  <li><b className="text-text">Bookmarks</b> — the strongest "I need this later" signal</li>
+                  <li><b className="text-text">Bookmarks</b> — the strongest &quot;I need this later&quot; signal</li>
                   <li><b className="text-text">Replies</b> — proof it started a conversation, not just a scroll</li>
                   <li><b className="text-text">Retweets</b> — proof someone staked their name on it</li>
                 </ul>
@@ -125,11 +125,11 @@ export default function Home() {
                 <h3 className="text-sm font-black mb-2.5"><span className="text-accent">→</span> Tag the format</h3>
                 <ul className="space-y-1.5 text-sm text-muted ml-4.5 list-disc">
                   <li>Mark each post as a <b className="text-text">single tweet</b> or a <b className="text-text">thread</b></li>
-                  <li>Threads have a different rhythm than one-liners — you'll need separate rules for both</li>
+                  <li>Threads have a different rhythm than one-liners — you&apos;ll need separate rules for both</li>
                   <li>Note the thread length: 3-tweet threads read differently than 8-tweet ones</li>
                   <li>Save the exact text, not a screenshot — you need to paste this into your skill file later</li>
                 </ul>
-                <div className="mt-3.5 pt-3.5 border-t border-dashed border-border-strong text-xs text-muted-2">You're building two mini-libraries in one: <b className="text-muted">hook voice</b> (single tweets) and <b className="text-muted">narrative voice</b> (threads).</div>
+                <div className="mt-3.5 pt-3.5 border-t border-dashed border-border-strong text-xs text-muted-2">You&apos;re building two mini-libraries in one: <b className="text-muted">hook voice</b> (single tweets) and <b className="text-muted">narrative voice</b> (threads).</div>
               </Card>
             </div>
           ) : (
@@ -142,10 +142,10 @@ export default function Home() {
                 <ul className="space-y-1.5 text-sm text-muted ml-4.5 list-disc">
                   <li><b className="text-text">Comments</b> — the highest-intent signal LinkedIn gives you</li>
                   <li><b className="text-text">Reposts</b> — someone put their name behind your words</li>
-                  <li><b className="text-text">"This resonated" replies / DMs</b> — the signal analytics can't show you</li>
-                  <li><b className="text-text">Dwell time proxies</b> — high "see more" click-through, low bounce</li>
+                  <li><b className="text-text">&quot;This resonated&quot; replies / DMs</b> — the signal analytics can&apos;t show you</li>
+                  <li><b className="text-text">Dwell time proxies</b> — high &quot;see more&quot; click-through, low bounce</li>
                 </ul>
-                <div className="mt-3.5 pt-3.5 border-t border-dashed border-border-strong text-xs text-muted-2"><b className="text-muted">Ignore raw likes.</b> They're the cheapest signal on the platform — rank by comments first.</div>
+                <div className="mt-3.5 pt-3.5 border-t border-dashed border-border-strong text-xs text-muted-2"><b className="text-muted">Ignore raw likes.</b> They&apos;re the cheapest signal on the platform — rank by comments first.</div>
               </Card>
               <Card>
                 <div className="inline-flex items-center gap-1.5 text-xs font-black text-accent uppercase tracking-wider bg-accent/10 border border-accent/28 px-2.5 py-1 rounded-full mb-3.5">
@@ -184,18 +184,18 @@ export default function Home() {
                   <>
                     <tr className="border-b border-border">
                       <td className="font-black p-4.5">Opening line</td>
-                      <td className="text-muted p-4.5">A claim or tension that needs zero context — it has to work before "Show more" appears.</td>
+                      <td className="text-muted p-4.5">A claim or tension that needs zero context — it has to work before &quot;Show more&quot; appears.</td>
                       <td className="text-muted italic p-4.5">Does this make sense with the thread stripped away? Would it work as a lone screenshot?</td>
                     </tr>
                     <tr className="border-b border-border">
                       <td className="font-black p-4.5">Signature phrases</td>
                       <td className="text-muted p-4.5">Words or openers that show up across 3+ of your top posts.</td>
-                      <td className="text-muted italic p-4.5">Do I keep opening with "Here's the thing" or "Unpopular opinion"? What's my verbal tic?</td>
+                      <td className="text-muted italic p-4.5">Do I keep opening with &quot;Here&apos;s the thing&quot; or &quot;Unpopular opinion&quot;? What&apos;s my verbal tic?</td>
                     </tr>
                     <tr className="border-b border-border">
                       <td className="font-black p-4.5">Tone</td>
                       <td className="text-muted p-4.5">Definitive vs. hedging, first-person vs. declarative, dry vs. playful.</td>
-                      <td className="text-muted italic p-4.5">Do I ever say "I think" or "maybe"? Or do I just state it?</td>
+                      <td className="text-muted italic p-4.5">Do I ever say &quot;I think&quot; or &quot;maybe&quot;? Or do I just state it?</td>
                     </tr>
                     <tr className="border-b border-border">
                       <td className="font-black p-4.5">Structure</td>
@@ -212,28 +212,28 @@ export default function Home() {
                   <>
                     <tr className="border-b border-border">
                       <td className="font-black p-4.5">Opening 2-3 lines</td>
-                      <td className="text-muted p-4.5">A pattern interrupt that survives the "…see more" cutoff on its own.</td>
+                      <td className="text-muted p-4.5">A pattern interrupt that survives the &quot;…see more&quot; cutoff on its own.</td>
                       <td className="text-muted italic p-4.5">If someone only reads line 1-3, do they still get the point — or just curiosity?</td>
                     </tr>
                     <tr className="border-b border-border">
                       <td className="font-black p-4.5">Signature phrases</td>
-                      <td className="text-muted p-4.5">Repeated framing devices — "here's what nobody tells you," "unpopular take," etc.</td>
+                      <td className="text-muted p-4.5">Repeated framing devices — &quot;here&apos;s what nobody tells you,&quot; &quot;unpopular take,&quot; etc.</td>
                       <td className="text-muted italic p-4.5">What phrase or structure shows up in my 3 best-performing posts?</td>
                     </tr>
                     <tr className="border-b border-border">
                       <td className="font-black p-4.5">Tone</td>
                       <td className="text-muted p-4.5">Professional-but-human vs. corporate, story-driven vs. listicle.</td>
-                      <td className="text-muted italic p-4.5">Do I write like I'm briefing a peer, or presenting to executives?</td>
+                      <td className="text-muted italic p-4.5">Do I write like I&apos;m briefing a peer, or presenting to executives?</td>
                     </tr>
                     <tr className="border-b border-border">
                       <td className="font-black p-4.5">Structure</td>
-                      <td className="text-muted p-4.5">Paragraph length, whitespace usage, whether it's narrative or bulleted.</td>
+                      <td className="text-muted p-4.5">Paragraph length, whitespace usage, whether it&apos;s narrative or bulleted.</td>
                       <td className="text-muted italic p-4.5">How many sentences per paragraph? Do I use a list, or all prose?</td>
                     </tr>
                     <tr>
                       <td className="font-black p-4.5">Closing / CTA</td>
                       <td className="text-muted p-4.5">The specific ask at the end — question, opinion prompt, or soft pitch.</td>
-                      <td className="text-muted italic p-4.5">Do I ask one specific question, or a generic "thoughts?"</td>
+                      <td className="text-muted italic p-4.5">Do I ask one specific question, or a generic &quot;thoughts?&quot;</td>
                     </tr>
                   </>
                 )}
@@ -246,7 +246,7 @@ export default function Home() {
         <Step
           number="03"
           title="Nail your positioning"
-          description="Voice patterns tell AI how you sound. Positioning tells it who's talking — answer these four questions once per platform."
+          description="Voice patterns tell AI how you sound. Positioning tells it who&apos;s talking — answer these four questions once per platform."
         >
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             {isX ? (
@@ -381,17 +381,17 @@ export default function Home() {
               <div className="p-5.5 text-sm leading-relaxed whitespace-pre-wrap">
                 <span className="font-black text-accent">Nobody has a content problem. They have an approval problem.</span>
 
-I've watched three different marketing teams sit on a genuinely good idea for six weeks because it needed sign-off from four people who each had a different definition of "on brand."
+I&apos;ve watched three different marketing teams sit on a genuinely good idea for six weeks because it needed sign-off from four people who each had a different definition of &quot;on brand.&quot;
 
 By the time it went out, the moment was gone. Someone else had already said it — faster, with less permission required.
 
-Here's what I've learned building lean content engines at three companies:
+Here&apos;s what I&apos;ve learned building lean content engines at three companies:
 
-The best-performing teams aren't the ones with the biggest budgets or the smartest strategists. They're the ones where one person can write something on Monday and publish it on Monday.
+The best-performing teams aren&apos;t the ones with the biggest budgets or the smartest strategists. They&apos;re the ones where one person can write something on Monday and publish it on Monday.
 
 Speed is a content advantage most companies never account for. You can out-produce a competitor with ten times your budget just by removing the number of people who have to say yes.
 
-If your content takes longer to approve than it took to write, that's not a writing problem. That's an org design problem.
+If your content takes longer to approve than it took to write, that&apos;s not a writing problem. That&apos;s an org design problem.
 
 What does your approval chain actually look like — and how many people are really in it?
               </div>
@@ -481,9 +481,9 @@ function PosCard({ q, a }: { q: string; a: string }) {
     <div className="bg-surface border border-border rounded-2xl p-5 h-full flex flex-col">
       <div className="text-xs uppercase font-black text-muted-2 tracking-widest mb-2.5">{q}</div>
       <div className="text-base leading-relaxed text-text">
-        <span className="text-accent">"</span>
+        <span className="text-accent">&quot;</span>
         {a}
-        <span className="text-accent">"</span>
+        <span className="text-accent">&quot;</span>
       </div>
     </div>
   );
