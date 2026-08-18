@@ -1,0 +1,990 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Authority Blueprint — X &amp; LinkedIn Edition</title>
+<style>
+  :root{
+    --bg: #0a0a0b;
+    --surface: #131315;
+    --surface-2: #1a1a1d;
+    --border: rgba(255,255,255,0.09);
+    --border-strong: rgba(255,255,255,0.16);
+    --text: #f3f2ee;
+    --muted: #9a988f;
+    --muted-2: #6f6d65;
+    --accent: #ffb300;
+    --accent-dim: #7a5a00;
+    --accent-ink: #1a1200;
+    --mono: "SF Mono", "Cascadia Code", Consolas, "Courier New", monospace;
+    --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+    --radius: 14px;
+  }
+
+  *{ box-sizing: border-box; }
+  html{ scroll-behavior: smooth; }
+  body{
+    margin:0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--sans);
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+
+  a{ color: var(--accent); }
+
+  ::selection{ background: var(--accent); color: var(--accent-ink); }
+
+  /* ---------- layout shell ---------- */
+  .wrap{
+    max-width: 980px;
+    margin: 0 auto;
+    padding: 0 24px;
+  }
+
+  /* ---------- topbar ---------- */
+  header.topbar{
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(10,10,11,0.86);
+    backdrop-filter: blur(14px) saturate(140%);
+    -webkit-backdrop-filter: blur(14px) saturate(140%);
+    border-bottom: 1px solid var(--border);
+  }
+  .topbar-inner{
+    max-width: 980px;
+    margin: 0 auto;
+    padding: 14px 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+  }
+  .brand{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    font-size: 15px;
+    white-space: nowrap;
+  }
+  .brand .dot{
+    width:9px; height:9px; border-radius:50%;
+    background: var(--accent);
+    box-shadow: 0 0 0 3px rgba(255,179,0,0.18);
+    flex-shrink:0;
+  }
+  .brand small{
+    display:block;
+    font-weight: 500;
+    color: var(--muted);
+    font-size: 11px;
+    letter-spacing: 0.02em;
+  }
+
+  .toggle{
+    position: relative;
+    display: inline-flex;
+    background: var(--surface-2);
+    border: 1px solid var(--border-strong);
+    border-radius: 999px;
+    padding: 4px;
+    gap: 2px;
+  }
+  .toggle button{
+    position: relative;
+    z-index: 2;
+    border: none;
+    background: transparent;
+    color: var(--muted);
+    font-family: var(--sans);
+    font-weight: 700;
+    font-size: 13px;
+    padding: 8px 16px;
+    border-radius: 999px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    transition: color .25s ease;
+    white-space: nowrap;
+  }
+  .toggle button svg{ width:14px; height:14px; flex-shrink:0; }
+  .toggle button.active{ color: var(--accent-ink); }
+  .toggle .thumb{
+    position: absolute;
+    top:4px; bottom:4px; left:4px;
+    width: calc(50% - 4px);
+    background: var(--accent);
+    border-radius: 999px;
+    transition: transform .3s cubic-bezier(.65,0,.35,1);
+    z-index: 1;
+  }
+  body.platform-linkedin .toggle .thumb{ transform: translateX(100%); }
+
+  /* ---------- hero ---------- */
+  .hero{
+    padding: 80px 0 56px;
+    border-bottom: 1px solid var(--border);
+  }
+  .kicker{
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+    color: var(--accent);
+    font-weight: 800;
+    font-size: 12px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    margin-bottom: 22px;
+  }
+  .kicker::before{
+    content:"";
+    width: 26px; height:2px;
+    background: var(--accent);
+  }
+  h1.hero-title{
+    font-size: clamp(34px, 6vw, 60px);
+    line-height: 1.04;
+    letter-spacing: -0.03em;
+    margin: 0 0 22px;
+    font-weight: 800;
+  }
+  h1.hero-title em{
+    font-style: normal;
+    color: var(--accent);
+  }
+  .hero p.lede{
+    font-size: clamp(16px, 2vw, 19px);
+    color: var(--muted);
+    max-width: 640px;
+    margin: 0 0 8px;
+  }
+  .hero-meta{
+    margin-top: 34px;
+    display:flex;
+    gap: 28px;
+    flex-wrap: wrap;
+  }
+  .hero-meta div{
+    font-size: 12px;
+    color: var(--muted-2);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    font-weight: 700;
+  }
+  .hero-meta strong{
+    display:block;
+    color: var(--text);
+    font-size: 20px;
+    letter-spacing: -0.01em;
+    text-transform: none;
+    font-weight: 800;
+    margin-bottom: 2px;
+  }
+
+  /* ---------- generic section ---------- */
+  section.step{
+    padding: 64px 0;
+    border-bottom: 1px solid var(--border);
+  }
+  .step-head{
+    display:flex;
+    align-items: flex-start;
+    gap: 18px;
+    margin-bottom: 34px;
+  }
+  .step-num{
+    font-family: var(--mono);
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--accent-ink);
+    background: var(--accent);
+    width: 40px; height:40px;
+    border-radius: 10px;
+    display:flex; align-items:center; justify-content:center;
+    flex-shrink: 0;
+  }
+  .step-head h2{
+    font-size: clamp(24px, 3.4vw, 32px);
+    letter-spacing: -0.02em;
+    margin: 4px 0 8px;
+    font-weight: 800;
+  }
+  .step-head p{
+    color: var(--muted);
+    margin: 0;
+    font-size: 15px;
+    max-width: 620px;
+  }
+
+  .platform-tag{
+    display:inline-flex;
+    align-items:center;
+    gap:6px;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--accent);
+    background: rgba(255,179,0,0.1);
+    border: 1px solid rgba(255,179,0,0.28);
+    padding: 4px 10px;
+    border-radius: 999px;
+    margin-bottom: 14px;
+  }
+
+  /* ---------- cards ---------- */
+  .card-grid{
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 18px;
+  }
+  .card{
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 22px 22px 20px;
+  }
+  .card h3{
+    margin: 0 0 10px;
+    font-size: 15px;
+    letter-spacing: -0.01em;
+    display:flex;
+    align-items:center;
+    gap: 8px;
+  }
+  .card h3 .n{
+    color: var(--accent);
+    font-family: var(--mono);
+  }
+  .card ul{
+    margin: 0;
+    padding-left: 18px;
+    color: var(--muted);
+    font-size: 14px;
+  }
+  .card ul li{ margin-bottom: 6px; }
+  .card ul li::marker{ color: var(--accent); }
+  .card .note{
+    margin-top: 14px;
+    padding-top: 14px;
+    border-top: 1px dashed var(--border-strong);
+    font-size: 13px;
+    color: var(--muted-2);
+  }
+  .card .note b{ color: var(--muted); }
+
+  /* ---------- table ---------- */
+  .table-wrap{
+    overflow-x: auto;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background: var(--surface);
+  }
+  table{
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 640px;
+    font-size: 14px;
+  }
+  thead th{
+    text-align: left;
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--accent);
+    padding: 14px 18px;
+    border-bottom: 1px solid var(--border-strong);
+    background: var(--surface-2);
+    white-space: nowrap;
+  }
+  tbody td{
+    padding: 16px 18px;
+    border-bottom: 1px solid var(--border);
+    vertical-align: top;
+    color: var(--text);
+  }
+  tbody tr:last-child td{ border-bottom: none; }
+  td.col-element{
+    font-weight: 700;
+    width: 22%;
+    white-space: nowrap;
+  }
+  td.col-lookfor{ color: var(--muted); width: 38%; }
+  td.col-questions{ color: var(--text); font-style: italic; color: var(--muted); }
+  td.weak{ color: var(--muted-2); text-decoration: line-through; text-decoration-color: rgba(255,255,255,0.25); width: 40%; }
+  td.strong-rule{ color: var(--text); font-weight: 600; }
+  td.strong-rule .flag{
+    display:inline-block;
+    font-family: var(--mono);
+    font-size: 10px;
+    font-weight: 800;
+    color: var(--accent-ink);
+    background: var(--accent);
+    padding: 1px 6px;
+    border-radius: 4px;
+    margin-right: 8px;
+    letter-spacing: 0.02em;
+  }
+
+  /* ---------- positioning ---------- */
+  .pos-grid{
+    display:grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+  }
+  .pos-card{
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 20px 22px;
+  }
+  .pos-card .q{
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--muted-2);
+    font-weight: 800;
+    margin-bottom: 10px;
+  }
+  .pos-card .a{
+    font-size: 16px;
+    line-height: 1.5;
+    color: var(--text);
+  }
+  .pos-card .a::before{
+    content: open-quote;
+    color: var(--accent);
+  }
+  .pos-card .a::after{
+    content: close-quote;
+    color: var(--accent);
+  }
+
+  /* ---------- checklist ---------- */
+  .checklist{
+    list-style: none;
+    margin:0; padding:0;
+    display:grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+  .checklist li{
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 14px 16px;
+    display:flex;
+    gap: 12px;
+    align-items: flex-start;
+    font-size: 14px;
+  }
+  .checklist li .box{
+    flex-shrink:0;
+    width: 18px; height: 18px;
+    border-radius: 5px;
+    border: 2px solid var(--accent);
+    margin-top: 2px;
+  }
+
+  /* ---------- code / template blocks ---------- */
+  .code-block{
+    position: relative;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    overflow: hidden;
+  }
+  .code-block .code-head{
+    display:flex;
+    align-items:center;
+    justify-content: space-between;
+    padding: 12px 16px;
+    border-bottom: 1px solid var(--border);
+    background: var(--surface-2);
+  }
+  .code-block .code-title{
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--muted);
+    display:flex;
+    align-items:center;
+    gap:8px;
+  }
+  .code-block .code-title .dots{ display:flex; gap:5px; }
+  .code-block .code-title .dots span{
+    width:8px; height:8px; border-radius:50%;
+    background: var(--border-strong);
+  }
+  .copy-btn{
+    font-family: var(--sans);
+    font-size: 12px;
+    font-weight: 700;
+    background: var(--accent);
+    color: var(--accent-ink);
+    border: none;
+    padding: 7px 14px;
+    border-radius: 7px;
+    cursor: pointer;
+    transition: transform .15s ease, opacity .15s ease;
+  }
+  .copy-btn:hover{ opacity: 0.88; }
+  .copy-btn:active{ transform: scale(0.96); }
+  .copy-btn.copied{ background: #3ddc84; }
+  pre.code-body{
+    margin: 0;
+    padding: 22px 22px 26px;
+    font-family: var(--mono);
+    font-size: 13px;
+    line-height: 1.75;
+    color: #e7e6e0;
+    white-space: pre-wrap;
+    word-break: break-word;
+  }
+  pre.code-body .h{ color: var(--accent); font-weight: 700; }
+
+  /* ---------- example post ---------- */
+  .tweet{
+    border-bottom: 1px solid var(--border);
+    padding: 16px 0;
+    display: flex;
+    gap: 14px;
+  }
+  .tweet:last-child{ border-bottom: none; }
+  .tweet .idx{
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--accent);
+    font-weight: 700;
+    width: 28px;
+    flex-shrink: 0;
+    padding-top: 2px;
+  }
+  .tweet .body{ font-size: 15px; white-space: pre-wrap; line-height: 1.6; }
+
+  .li-post{
+    font-size: 15px;
+    line-height: 1.7;
+    white-space: pre-wrap;
+  }
+  .li-post .hook{ font-weight: 800; color: var(--accent); }
+
+  /* ---------- footer ---------- */
+  footer{
+    padding: 46px 0 70px;
+    text-align: center;
+  }
+  footer p{
+    color: var(--muted-2);
+    font-size: 13px;
+    margin: 0;
+  }
+  footer .mark{ color: var(--accent); font-weight: 800; }
+
+  /* ---------- platform visibility ---------- */
+  .x-only, .li-only{ display: block; }
+  .x-only.inline, .li-only.inline{ display: inline-flex; }
+  body.platform-x .li-only{ display: none !important; }
+  body.platform-linkedin .x-only{ display: none !important; }
+
+  /* ---------- responsive ---------- */
+  @media (max-width: 760px){
+    .card-grid, .pos-grid, .checklist{ grid-template-columns: 1fr; }
+    .hero{ padding: 56px 0 40px; }
+    section.step{ padding: 46px 0; }
+    .step-head{ gap: 14px; }
+    .topbar-inner{ padding: 12px 16px; }
+    .brand small{ display:none; }
+    .toggle button{ padding: 8px 12px; font-size: 12.5px; }
+    td.col-element{ white-space: normal; width: auto; }
+  }
+
+  @media (max-width: 480px){
+    .topbar-inner{
+      flex-wrap: wrap;
+      justify-content: center;
+      row-gap: 10px;
+    }
+    .brand{ flex: 1 1 100%; justify-content: center; text-align: center; }
+    .toggle{ flex: 0 0 auto; }
+  }
+</style>
+</head>
+<body class="platform-x">
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="brand">
+      <span class="dot"></span>
+      <span>The Authority Blueprint
+        <small>Turn your best posts into a reusable AI voice skill</small>
+      </span>
+    </div>
+    <div class="toggle" role="tablist" aria-label="Platform">
+      <div class="thumb" aria-hidden="true"></div>
+      <button id="btn-x" class="active" role="tab" aria-selected="true" onclick="setPlatform('x')">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M18.9 2H22l-7.7 8.8L23.3 22h-7.1l-5.6-7.3L4.2 22H1l8.2-9.4L.8 2h7.3l5.1 6.7L18.9 2Zm-1.2 18h1.9L7.4 4h-2l12.3 16Z"/></svg>
+        X.com
+      </button>
+      <button id="btn-li" role="tab" aria-selected="false" onclick="setPlatform('linkedin')">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.45 20.45h-3.55v-5.57c0-1.33-.02-3.03-1.85-3.03-1.85 0-2.14 1.45-2.14 2.94v5.66H9.36V9h3.41v1.56h.05c.47-.9 1.63-1.85 3.36-1.85 3.6 0 4.27 2.37 4.27 5.45v6.29ZM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12ZM7.12 20.45H3.56V9h3.56v11.45Z"/></svg>
+        LinkedIn
+      </button>
+    </div>
+  </div>
+</header>
+
+<div class="wrap">
+
+  <section class="hero">
+    <div class="kicker">A 5-step system</div>
+    <h1 class="hero-title">Turn your best posts into an <em>AI voice skill</em> that actually sounds like you.</h1>
+    <p class="lede">
+      Most people prompt AI with "write me a post about X" and get generic sludge. This blueprint shows you how to reverse-engineer
+      your own highest-performing content into a reusable set of rules — so every draft starts sounding like <em>you</em>, not a template.
+    </p>
+    <p class="lede x-only">Rules and examples below are tuned for <strong>X.com</strong> — short-form, hook-first, no runway before the fold.</p>
+    <p class="lede li-only">Rules and examples below are tuned for <strong>LinkedIn</strong> — longer dwell time, but the same unforgiving first few lines.</p>
+    <div class="hero-meta">
+      <div><strong>5</strong>Steps</div>
+      <div><strong>2</strong>Platform playbooks</div>
+      <div><strong>1</strong>Copy-paste skill file</div>
+    </div>
+  </section>
+
+  <!-- STEP 1 -->
+  <section class="step" id="step1">
+    <div class="step-head">
+      <div class="step-num">01</div>
+      <div>
+        <h2>Collect your best content</h2>
+        <p>Before you can teach AI your voice, you need proof of what your voice sounds like when it's actually working — not what you think it sounds like.</p>
+      </div>
+    </div>
+
+    <div class="card-grid">
+      <div class="card x-only">
+        <span class="platform-tag">X.com</span>
+        <h3><span class="n">→</span> Sort by these signals</h3>
+        <ul>
+          <li><b style="color:var(--text)">Impressions</b> — reach, but the weakest signal alone</li>
+          <li><b style="color:var(--text)">Bookmarks</b> — the strongest "I need this later" signal</li>
+          <li><b style="color:var(--text)">Replies</b> — proof it started a conversation, not just a scroll</li>
+          <li><b style="color:var(--text)">Retweets</b> — proof someone staked their name on it</li>
+        </ul>
+        <div class="note"><b>Pull the last 90 days.</b> Grab your top 10-15 posts, ranked by bookmarks + replies first, impressions last.</div>
+      </div>
+      <div class="card x-only">
+        <span class="platform-tag">X.com</span>
+        <h3><span class="n">→</span> Tag the format</h3>
+        <ul>
+          <li>Mark each post as a <b style="color:var(--text)">single tweet</b> or a <b style="color:var(--text)">thread</b></li>
+          <li>Threads have a different rhythm than one-liners — you'll need separate rules for both</li>
+          <li>Note the thread length: 3-tweet threads read differently than 8-tweet ones</li>
+          <li>Save the exact text, not a screenshot — you need to paste this into your skill file later</li>
+        </ul>
+        <div class="note">You're building two mini-libraries in one: <b>hook voice</b> (single tweets) and <b>narrative voice</b> (threads).</div>
+      </div>
+
+      <div class="card li-only">
+        <span class="platform-tag">LinkedIn</span>
+        <h3><span class="n">→</span> Sort by these signals</h3>
+        <ul>
+          <li><b style="color:var(--text)">Comments</b> — the highest-intent signal LinkedIn gives you</li>
+          <li><b style="color:var(--text)">Reposts</b> — someone put their name behind your words</li>
+          <li><b style="color:var(--text)">"This resonated" replies / DMs</b> — the signal analytics can't show you</li>
+          <li><b style="color:var(--text)">Dwell time proxies</b> — high "see more" click-through, low bounce</li>
+        </ul>
+        <div class="note"><b>Ignore raw likes.</b> They're the cheapest signal on the platform — rank by comments first.</div>
+      </div>
+      <div class="card li-only">
+        <span class="platform-tag">LinkedIn</span>
+        <h3><span class="n">→</span> Tag the format</h3>
+        <ul>
+          <li>Mark each post as <b style="color:var(--text)">text</b>, <b style="color:var(--text)">carousel/PDF</b>, or <b style="color:var(--text)">document post</b></li>
+          <li>Carousels read more like scripts — slide-by-slide pacing matters</li>
+          <li>Text posts live and die on the first 2-3 lines before the fold</li>
+          <li>Save the full caption text, including any carousel slide copy</li>
+        </ul>
+        <div class="note">Format changes structure more than it changes voice — keep them tagged so your skill file can branch.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STEP 2 -->
+  <section class="step" id="step2">
+    <div class="step-head">
+      <div class="step-num">02</div>
+      <div>
+        <h2>Find the voice patterns</h2>
+        <p x-only class="x-only">On X, your first line has zero warm-up room — it has to work as a standalone hook before "Show more" ever appears.</p>
+        <p class="li-only">On LinkedIn, you get the first 2-3 lines before "…see more" — slightly more room, but it still has to stop the scroll cold.</p>
+      </div>
+    </div>
+
+    <div class="table-wrap x-only">
+      <table>
+        <thead><tr><th>Element</th><th>Look for</th><th>Example questions to ask</th></tr></thead>
+        <tbody>
+          <tr>
+            <td class="col-element">Opening line</td>
+            <td class="col-lookfor">A claim or tension that needs zero context — it has to work before "Show more" appears.</td>
+            <td class="col-questions">Does this make sense with the thread stripped away? Would it work as a lone screenshot?</td>
+          </tr>
+          <tr>
+            <td class="col-element">Signature phrases</td>
+            <td class="col-lookfor">Words or openers that show up across 3+ of your top posts.</td>
+            <td class="col-questions">Do I keep opening with "Here's the thing" or "Unpopular opinion"? What's my verbal tic?</td>
+          </tr>
+          <tr>
+            <td class="col-element">Tone</td>
+            <td class="col-lookfor">Definitive vs. hedging, first-person vs. declarative, dry vs. playful.</td>
+            <td class="col-questions">Do I ever say "I think" or "maybe"? Or do I just state it?</td>
+          </tr>
+          <tr>
+            <td class="col-element">Structure</td>
+            <td class="col-lookfor">Line-break rhythm, thread cadence, where the twist lands.</td>
+            <td class="col-questions">How many words per line before I break? Does tweet 2 pay off tweet 1, or build tension further?</td>
+          </tr>
+          <tr>
+            <td class="col-element">Closing / CTA</td>
+            <td class="col-lookfor">How threads land — recap, question, directive, or nothing at all.</td>
+            <td class="col-questions">Do I summarize in the last tweet, or ask something? Do I ever explicitly ask for a follow?</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="table-wrap li-only">
+      <table>
+        <thead><tr><th>Element</th><th>Look for</th><th>Example questions to ask</th></tr></thead>
+        <tbody>
+          <tr>
+            <td class="col-element">Opening 2-3 lines</td>
+            <td class="col-lookfor">A pattern interrupt that survives the "…see more" cutoff on its own.</td>
+            <td class="col-questions">If someone only reads line 1-3, do they still get the point — or just curiosity?</td>
+          </tr>
+          <tr>
+            <td class="col-element">Signature phrases</td>
+            <td class="col-lookfor">Repeated framing devices — "here's what nobody tells you," "unpopular take," etc.</td>
+            <td class="col-questions">What phrase or structure shows up in my 3 best-performing posts?</td>
+          </tr>
+          <tr>
+            <td class="col-element">Tone</td>
+            <td class="col-lookfor">Professional-but-human vs. corporate, story-driven vs. listicle.</td>
+            <td class="col-questions">Do I write like I'm briefing a peer, or presenting to executives?</td>
+          </tr>
+          <tr>
+            <td class="col-element">Structure</td>
+            <td class="col-lookfor">Paragraph length, whitespace usage, whether it's narrative or bulleted.</td>
+            <td class="col-questions">How many sentences per paragraph? Do I use a list, or all prose?</td>
+          </tr>
+          <tr>
+            <td class="col-element">Closing / CTA</td>
+            <td class="col-lookfor">The specific ask at the end — question, opinion prompt, or soft pitch.</td>
+            <td class="col-questions">Do I ask one specific question, or a generic "thoughts?"</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- STEP 3 -->
+  <section class="step" id="step3">
+    <div class="step-head">
+      <div class="step-num">03</div>
+      <div>
+        <h2>Nail your positioning</h2>
+        <p>Voice patterns tell AI <em>how</em> you sound. Positioning tells it <em>who's talking</em> — answer these four questions once per platform.</p>
+      </div>
+    </div>
+
+    <div class="pos-grid x-only">
+      <div class="pos-card"><div class="q">Who am I</div><div class="a">A solo operator who's grown three SaaS products past $1M ARR without a marketing team.</div></div>
+      <div class="pos-card"><div class="q">Who am I NOT</div><div class="a">Not a growth-hacking guru with a course to sell. Not here to post platitudes about "consistency."</div></div>
+      <div class="pos-card"><div class="q">Who's my audience</div><div class="a">Indie founders and solo marketers who are sick of generic playbooks written for teams they don't have.</div></div>
+      <div class="pos-card"><div class="q">What I believe that others don't say</div><div class="a">Most "content strategy" is a way to avoid doing the unscalable thing that actually works.</div></div>
+    </div>
+
+    <div class="pos-grid li-only">
+      <div class="pos-card"><div class="q">Who am I</div><div class="a">A B2B marketing leader who's built and sold two go-to-market teams from scratch.</div></div>
+      <div class="pos-card"><div class="q">Who am I NOT</div><div class="a">Not a hustle-culture poster. Not going to tell you to wake up at 5am to "win the day."</div></div>
+      <div class="pos-card"><div class="q">Who's my audience</div><div class="a">VPs and directors building their first real content engine inside a company that moves slowly.</div></div>
+      <div class="pos-card"><div class="q">What I believe that others don't say</div><div class="a">Most companies don't have a content problem. They have a decision-making problem — nobody can approve anything fast enough to be relevant.</div></div>
+    </div>
+  </section>
+
+  <!-- STEP 4 -->
+  <section class="step" id="step4">
+    <div class="step-head">
+      <div class="step-num">04</div>
+      <div>
+        <h2>Turn patterns into rules</h2>
+        <p>"Sound engaging" isn't an instruction an AI can follow. Convert every soft observation into a rule specific enough to enforce.</p>
+      </div>
+    </div>
+
+    <div class="table-wrap x-only">
+      <table>
+        <thead><tr><th>Weak instruction</th><th>Strong rule</th></tr></thead>
+        <tbody>
+          <tr><td class="weak">"Try to make the hook engaging"</td><td class="strong-rule"><span class="flag">ALWAYS</span>Keep the hook tweet under 12 words</td></tr>
+          <tr><td class="weak">"Sometimes ask questions to open"</td><td class="strong-rule"><span class="flag">NEVER</span>Start a thread with a question mark — open with a claim</td></tr>
+          <tr><td class="weak">"Use short sentences"</td><td class="strong-rule"><span class="flag">ALWAYS</span>Line break after every 1-2 sentences, max 2 lines per tweet</td></tr>
+          <tr><td class="weak">"Don't be boring, add some flair"</td><td class="strong-rule"><span class="flag">NEVER</span>Use more than 1 emoji per tweet, and only if it replaces a word</td></tr>
+          <tr><td class="weak">"Wrap the thread up nicely"</td><td class="strong-rule"><span class="flag">ALWAYS</span>End threads with a single recap tweet — no new info in the last tweet</td></tr>
+          <tr><td class="weak">"Avoid sounding salesy"</td><td class="strong-rule"><span class="flag">NEVER</span>Use hashtags, or open with "I've spent X years…"</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="table-wrap li-only">
+      <table>
+        <thead><tr><th>Weak instruction</th><th>Strong rule</th></tr></thead>
+        <tbody>
+          <tr><td class="weak">"Sound professional and warm"</td><td class="strong-rule"><span class="flag">NEVER</span>Open with "I'm excited to announce" or "Grateful to share"</td></tr>
+          <tr><td class="weak">"Hook the reader early"</td><td class="strong-rule"><span class="flag">ALWAYS</span>Use a pattern interrupt or contrarian line 1, before the "…see more" cutoff</td></tr>
+          <tr><td class="weak">"Keep paragraphs readable"</td><td class="strong-rule"><span class="flag">ALWAYS</span>Cap paragraphs at 3 sentences, 1 idea per paragraph</td></tr>
+          <tr><td class="weak">"Add a call to action"</td><td class="strong-rule"><span class="flag">ALWAYS</span>Close with one specific, low-friction question — never a bare "thoughts?"</td></tr>
+          <tr><td class="weak">"Don't ramble"</td><td class="strong-rule"><span class="flag">ALWAYS</span>Cap posts at 220 words unless it's a documented case study</td></tr>
+          <tr><td class="weak">"Use emojis to break it up"</td><td class="strong-rule"><span class="flag">NEVER</span>Use more than 2 emojis total, and never as bullet markers</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- STEP 5 -->
+  <section class="step" id="step5">
+    <div class="step-head">
+      <div class="step-num">05</div>
+      <div>
+        <h2>Run the quality checklist</h2>
+        <p>Before anything gets posted, it has to survive this list. If you'd hesitate on any line, it's not ready.</p>
+      </div>
+    </div>
+
+    <ul class="checklist x-only">
+      <li><span class="box"></span>Does the first tweet work with zero context, as a standalone screenshot?</li>
+      <li><span class="box"></span>Would I bookmark this if a stranger posted it?</li>
+      <li><span class="box"></span>Is there exactly one idea per tweet?</li>
+      <li><span class="box"></span>Did I cut every sentence that doesn't earn its place?</li>
+      <li><span class="box"></span>No hashtags, no "a thread 🧵" label needed to explain itself?</li>
+      <li><span class="box"></span>Does the last tweet earn a follow, not just a like?</li>
+    </ul>
+
+    <ul class="checklist li-only">
+      <li><span class="box"></span>Do lines 1-3 survive the "…see more" cutoff and still make the point?</li>
+      <li><span class="box"></span>Would this post earn a comment, not just a like?</li>
+      <li><span class="box"></span>Is every paragraph 1-3 sentences, one idea each?</li>
+      <li><span class="box"></span>Did I remove every generic opener ("excited to share," "grateful for")?</li>
+      <li><span class="box"></span>Is the CTA one clear, specific ask — not "thoughts?"</li>
+      <li><span class="box"></span>Would I be fine if my toughest client saw this under my name?</li>
+    </ul>
+  </section>
+
+  <!-- TEMPLATE -->
+  <section class="step" id="template">
+    <div class="step-head">
+      <div class="step-num">✎</div>
+      <div>
+        <h2>Copy-paste: your writing skill</h2>
+        <p>A filled-in example for each platform. Swap in your own answers from steps 1-5, then paste the whole block into your AI tool as a system prompt or custom instructions.</p>
+      </div>
+    </div>
+
+    <div class="code-block x-only" id="tpl-x">
+      <div class="code-head">
+        <div class="code-title"><span class="dots"><span></span><span></span><span></span></span>my-writing-skill-x.md</div>
+        <button class="copy-btn" onclick="copyBlock('tpl-x', this)">Copy template</button>
+      </div>
+      <pre class="code-body"><span class="h">## MY WRITING SKILL: The Bootstrapped Operator — X.com</span>
+
+<span class="h">### WHO I AM</span>
+A solo operator who's grown three SaaS products past $1M ARR without a marketing team. I write about the parts of growth nobody puts in a course.
+
+<span class="h">### MY VOICE</span>
+Blunt, confident, a little irreverent. I write like I'm explaining something to a smart friend, not presenting to a boardroom. Short, declarative sentences. No hedging, no "I think."
+
+<span class="h">### MY RULES</span>
+- ALWAYS keep the hook tweet under 12 words
+- NEVER start a thread with a question mark — open with a claim
+- Line break after every 1-2 sentences, max 2 lines per tweet
+- NEVER use more than 1 emoji per tweet, and only if it replaces a word
+- ALWAYS end threads with a single recap tweet, no new info at the end
+- NEVER use hashtags
+
+<span class="h">### MY CONTENT STRUCTURE</span>
+Hook tweet states a claim, no throat-clearing. 3-5 body tweets, one idea each, short lines. Close with a recap tweet plus one direct question.
+
+<span class="h">### MY BEST EXAMPLES</span>
+[Paste 3-5 of your top tweets/threads here — mark each as "single tweet" or "thread"]
+
+<span class="h">### QUALITY CHECK</span>
+- Works standalone with zero context?
+- Would I bookmark this if someone else posted it?
+- One idea per tweet, no filler sentences?
+- No hashtags, no explaining the format?</pre>
+    </div>
+
+    <div class="code-block li-only" id="tpl-li">
+      <div class="code-head">
+        <div class="code-title"><span class="dots"><span></span><span></span><span></span></span>my-writing-skill-linkedin.md</div>
+        <button class="copy-btn" onclick="copyBlock('tpl-li', this)">Copy template</button>
+      </div>
+      <pre class="code-body"><span class="h">## MY WRITING SKILL: The Lean GTM Leader — LinkedIn</span>
+
+<span class="h">### WHO I AM</span>
+A B2B marketing leader who's built and sold two go-to-market teams from scratch. I write about the operational reality of getting content shipped inside a real company.
+
+<span class="h">### MY VOICE</span>
+Professional but human. Story-first, not listicle-first. I write like I'm briefing a sharp peer over coffee, not presenting slides to the exec team.
+
+<span class="h">### MY RULES</span>
+- NEVER open with "I'm excited to announce" or "Grateful to share"
+- ALWAYS use a pattern interrupt or contrarian line in the first 2-3 lines, before "…see more"
+- No more than 3 sentences per paragraph, one idea per paragraph
+- ALWAYS close with one specific, low-friction question — never a bare "thoughts?"
+- Cap posts at 220 words unless it's a documented case study
+- NEVER use more than 2 emojis total, and never as bullet markers
+
+<span class="h">### MY CONTENT STRUCTURE</span>
+Line 1-3: pattern interrupt that survives the fold. Body: a short story or specific example, 3-5 short paragraphs. Close: the lesson stated plainly, then one direct question.
+
+<span class="h">### MY BEST EXAMPLES</span>
+[Paste 3-5 of your top posts here — mark each as "text," "carousel," or "document post"]
+
+<span class="h">### QUALITY CHECK</span>
+- Do lines 1-3 survive the cutoff and still land?
+- Would this earn a comment, not just a like?
+- Every paragraph 1-3 sentences?
+- CTA is one specific ask, not generic?</pre>
+    </div>
+  </section>
+
+  <!-- EXAMPLE POST -->
+  <section class="step" id="example" style="border-bottom:none;">
+    <div class="step-head">
+      <div class="step-num">▶</div>
+      <div>
+        <h2>Example output</h2>
+        <p>What the skill file above actually produces — no placeholders, this is a full worked example.</p>
+      </div>
+    </div>
+
+    <div class="code-block x-only" id="ex-x">
+      <div class="code-head">
+        <div class="code-title"><span class="dots"><span></span><span></span><span></span></span>example-thread.txt</div>
+        <button class="copy-btn" onclick="copyBlock('ex-x', this)">Copy thread</button>
+      </div>
+      <div style="padding: 8px 22px 12px;">
+        <div class="tweet"><div class="idx">1/</div><div class="body">Most "content problems" are actually distribution problems.</div></div>
+        <div class="tweet"><div class="idx">2/</div><div class="body">You can write the best post of your life.
+
+If nobody reliably sees it, none of that craft matters.</div></div>
+        <div class="tweet"><div class="idx">3/</div><div class="body">Before you obsess over hooks and formatting, fix the boring stuff first:
+
+Post at the same 2-3 times a week.
+Reply to 10 accounts before you post.
+Pin your best thread to your profile.</div></div>
+        <div class="tweet"><div class="idx">4/</div><div class="body">Distribution is unsexy. It's also 80% of the outcome.
+
+Everyone wants the "hook formula." Almost nobody wants to reply to strangers for 20 minutes a day.</div></div>
+        <div class="tweet"><div class="idx">5/</div><div class="body">Recap: fix distribution before you fix your hooks. Show up on a schedule. Engage before you post. Then worry about the words.
+
+Which one are you skipping?</div></div>
+      </div>
+    </div>
+
+    <div class="code-block li-only" id="ex-li">
+      <div class="code-head">
+        <div class="code-title"><span class="dots"><span></span><span></span><span></span></span>example-post.txt</div>
+        <button class="copy-btn" onclick="copyBlock('ex-li', this)">Copy post</button>
+      </div>
+      <div class="li-post" style="padding: 20px 22px 26px;"><span class="hook">Nobody has a content problem. They have an approval problem.</span>
+
+I've watched three different marketing teams sit on a genuinely good idea for six weeks because it needed sign-off from four people who each had a different definition of "on brand."
+
+By the time it went out, the moment was gone. Someone else had already said it — faster, with less permission required.
+
+Here's what I've learned building lean content engines at three companies:
+
+The best-performing teams aren't the ones with the biggest budgets or the smartest strategists. They're the ones where one person can write something on Monday and publish it on Monday.
+
+Speed is a content advantage most companies never account for. You can out-produce a competitor with ten times your budget just by removing the number of people who have to say yes.
+
+If your content takes longer to approve than it took to write, that's not a writing problem. That's an org design problem.
+
+What does your approval chain actually look like — and how many people are really in it?</div>
+    </div>
+  </section>
+
+</div>
+
+<footer>
+  <p>Built with the <span class="mark">Authority Blueprint</span> system — collect, decode, position, codify, ship.</p>
+</footer>
+
+<script>
+  function setPlatform(p){
+    const body = document.body;
+    const btnX = document.getElementById('btn-x');
+    const btnLi = document.getElementById('btn-li');
+    if(p === 'x'){
+      body.classList.remove('platform-linkedin');
+      body.classList.add('platform-x');
+      btnX.classList.add('active'); btnX.setAttribute('aria-selected','true');
+      btnLi.classList.remove('active'); btnLi.setAttribute('aria-selected','false');
+    } else {
+      body.classList.remove('platform-x');
+      body.classList.add('platform-linkedin');
+      btnLi.classList.add('active'); btnLi.setAttribute('aria-selected','true');
+      btnX.classList.remove('active'); btnX.setAttribute('aria-selected','false');
+    }
+    try{ localStorage.setItem('authority-blueprint-platform', p); }catch(e){}
+  }
+
+  (function init(){
+    let saved = null;
+    try{ saved = localStorage.getItem('authority-blueprint-platform'); }catch(e){}
+    if(saved === 'linkedin'){ setPlatform('linkedin'); }
+  })();
+
+  function copyBlock(id, btn){
+    const el = document.getElementById(id);
+    const clone = el.cloneNode(true);
+    clone.querySelectorAll('.code-head').forEach(n => n.remove());
+    const text = clone.innerText.trim();
+    const done = () => {
+      const original = btn.textContent;
+      btn.textContent = 'Copied!';
+      btn.classList.add('copied');
+      setTimeout(() => { btn.textContent = original; btn.classList.remove('copied'); }, 1800);
+    };
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(done).catch(() => fallbackCopy(text, done));
+    } else {
+      fallbackCopy(text, done);
+    }
+  }
+
+  function fallbackCopy(text, cb){
+    const ta = document.createElement('textarea');
+    ta.value = text;
+    ta.style.position = 'fixed';
+    ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.select();
+    try{ document.execCommand('copy'); }catch(e){}
+    document.body.removeChild(ta);
+    cb();
+  }
+</script>
+
+</body>
+</html>
